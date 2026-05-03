@@ -1,0 +1,51 @@
+.answer-header {
+  padding: calc(var(--nav-h) + 32px) 24px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.answer-header-inner {
+  margin-bottom: 8px;
+}
+
+.answer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: var(--teal-dim);
+  border: 1px solid rgba(0,201,167,0.3);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.answer-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: pulse-teal 2s infinite;
+}
+
+.answer-title {
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.answer-sub {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Tracker inside answer page starts below header */
+.answer-header + .page .tracker-wrap {
+  padding-top: 16px;
+}

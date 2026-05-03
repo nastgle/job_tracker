@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap');
+
+:root {
+  /* Core palette */
+  --navy-950: #060d1a;
+  --navy-900: #0a1628;
+  --navy-800: #0f2040;
+  --navy-700: #163058;
+  --navy-600: #1e4278;
+  --navy-500: #265598;
+  --navy-400: #3a72c4;
+  --navy-300: #6096d8;
+  --navy-200: #96baeb;
+  --navy-100: #d0e2f7;
+
+  /* Accents */
+  --teal: #00c9a7;
+  --teal-dim: #00c9a720;
+  --teal-mid: #00c9a740;
+  --indigo: #7c8cff;
+  --indigo-dim: #7c8cff15;
+  --amber: #f5a623;
+  --amber-dim: #f5a62320;
+  --rose: #ff6b8a;
+  --rose-dim: #ff6b8a20;
+  --emerald: #2ecc71;
+  --emerald-dim: #2ecc7120;
+
+  /* Status colors */
+  --status-applied: var(--navy-300);
+  --status-assessment: var(--amber);
+  --status-interview: var(--teal);
+  --status-rejected: var(--rose);
+  --status-offer: var(--emerald);
+  --status-withdrawn: #888;
+  --status-ghosted: #555;
+
+  /* Surfaces */
+  --surface-0: var(--navy-950);
+  --surface-1: var(--navy-900);
+  --surface-2: var(--navy-800);
+  --surface-3: var(--navy-700);
+
+  /* Glass */
+  --glass-bg: rgba(15, 32, 64, 0.6);
+  --glass-border: rgba(96, 150, 216, 0.15);
+  --glass-hover: rgba(15, 32, 64, 0.8);
+
+  /* Text */
+  --text-primary: #e8f0fc;
+  --text-secondary: #8fadd4;
+  --text-muted: #4d6d99;
+  --text-accent: var(--teal);
+
+  /* Typography */
+  --font-display: 'DM Serif Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Spacing */
+  --nav-h: 64px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--surface-0);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Animated mesh background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(38, 85, 152, 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(0, 201, 167, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 30% at 60% 30%, rgba(124, 140, 255, 0.06) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(96, 150, 216, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 150, 216, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--surface-1); }
+::-webkit-scrollbar-thumb { background: var(--navy-600); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--navy-500); }
+
+/* Selection */
+::selection { background: var(--navy-500); color: white; }
+
+/* Links */
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Glass card */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 16px;
+}
+
+/* Button base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--teal);
+  color: var(--navy-950);
+  font-weight: 600;
+}
+.btn-primary:hover { background: #00e0ba; transform: translateY(-1px); box-shadow: 0 4px 20px var(--teal-mid); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--glass-border);
+}
+.btn-ghost:hover { background: var(--glass-bg); color: var(--text-primary); border-color: var(--navy-400); }
+
+.btn-danger {
+  background: var(--rose-dim);
+  color: var(--rose);
+  border: 1px solid rgba(255,107,138,0.3);
+}
+.btn-danger:hover { background: rgba(255,107,138,0.25); }
+
+/* Input base */
+.input {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(10, 22, 40, 0.8);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 300;
+  transition: all 0.2s var(--ease);
+  outline: none;
+}
+.input::placeholder { color: var(--text-muted); }
+.input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-dim);
+}
+.input:hover:not(:focus) { border-color: var(--navy-400); }
+
+textarea.input { resize: vertical; min-height: 100px; line-height: 1.6; }
+
+/* Status badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.status-applied   { background: rgba(96,150,216,0.15); color: var(--status-applied); border: 1px solid rgba(96,150,216,0.3); }
+.status-assessment{ background: var(--amber-dim); color: var(--status-assessment); border: 1px solid rgba(245,166,35,0.3); }
+.status-interview { background: var(--teal-dim); color: var(--status-interview); border: 1px solid rgba(0,201,167,0.3); }
+.status-rejected  { background: var(--rose-dim); color: var(--status-rejected); border: 1px solid rgba(255,107,138,0.3); }
+.status-offer     { background: var(--emerald-dim); color: var(--status-offer); border: 1px solid rgba(46,204,113,0.3); }
+.status-withdrawn { background: rgba(136,136,136,0.1); color: var(--status-withdrawn); border: 1px solid rgba(136,136,136,0.3); }
+.status-ghosted   { background: rgba(85,85,85,0.15); color: var(--status-ghosted); border: 1px solid rgba(85,85,85,0.3); }
+
+/* Page layout */
+.page {
+  min-height: 100vh;
+  padding-top: var(--nav-h);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pulse-teal {
+  0%, 100% { box-shadow: 0 0 0 0 var(--teal-mid); }
+  50%       { box-shadow: 0 0 0 8px transparent; }
+}
+
+.animate-fadeUp { animation: fadeUp 0.5s var(--ease) forwards; }
+.animate-fadeIn { animation: fadeIn 0.3s ease forwards; }
